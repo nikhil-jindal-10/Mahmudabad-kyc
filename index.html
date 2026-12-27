@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KYC Mahmudabad</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;connect-src 'self' https://script.google.com https://script.googleusercontent.com;object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="theme-color" content="#ffd21a"><meta name="referrer" content="no-referrer"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="KYC Mahmudabad">
+<style>
+@font-face{font-family:Mukta;font-weight:400;font-display:swap;src:url(mukta-400.woff2)}
+@font-face{font-family:Mukta;font-weight:600;font-display:swap;src:url(mukta-600.woff2)}
+@font-face{font-family:Mukta;font-weight:800;font-display:swap;src:url(mukta-800.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16150f);--ink:light-dark(#14130d,#f6f3e6);--mut:light-dark(#5d5a4d,#b5b09c);--line:light-dark(#8d8a7c,#79755f);--soft:light-dark(#f3f1e8,#24221a);--sun:#ffd21a;--red:light-dark(#b81414,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}h2{font-size:26px;line-height:1.15;font-weight:800}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:6px 16px;border:2px solid var(--ink);background:none;border-radius:6px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button.go{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+.err,.red{color:var(--red)}.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);color:#14130d;padding:22px 16px 0}
+header>div,main{max-width:1180px;margin:auto}[hidden]{display:none!important}main{width:calc(100% - 32px)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:800}
+nav{display:flex;gap:4px;margin-top:16px}
+nav button{border:0;border-radius:6px 6px 0 0;color:#14130d;padding-inline:18px}
+nav button[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+main{padding:24px 0 56px;display:grid;gap:48px}
+#note{padding:10px 14px;background:var(--soft);border-radius:6px}
+@media(min-width:940px){nav{visibility:hidden;height:12px;margin:0}main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}#note{grid-column:1/-1}main section[data-off]{display:block}}
+@media(max-width:939px){main section[data-off]{display:none}}
+</style>
+<header><div><h1>KYC Mahmudabad</h1><p>In camp and counter</p>
+<nav id="nav" hidden><button id="tabNew" aria-pressed="true">New entry</button><button id="tabRec" aria-pressed="false">On this phone <span id="tabN"></span></button></nav></div></header>
+<main id="login">
+<style>#login{max-width:420px;padding-top:28px;gap:18px;display:grid;grid-template-columns:minmax(0,1fr)}#login form{margin:0}#pin{letter-spacing:.35em}
+#bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--soft);border-radius:6px}#bar span{flex:1 1 180px}#top{display:grid;gap:10px;grid-column:1/-1}
+.tag{font-size:15px;font-weight:600}.tag.wait{background:var(--sun);color:#14130d;padding:0 8px;border-radius:4px}</style>
+<form id="setF" novalidate hidden><h2>Connect to your Google Sheet</h2><div><label for="url">Apps Script web app link</label><input id="url" type="url" placeholder="https://script.google.com/macros/s/…/exec"><p class="err" id="urlE" role="alert"></p></div><button class="go">Connect</button></form>
+<form id="logF" novalidate hidden><h2>Log in</h2>
+<div><label for="lid">Login ID</label><input id="lid" autocapitalize="none" autocomplete="off" spellcheck="false"></div>
+<div><label for="pin">6-digit PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>
+<p class="err" id="logE" role="alert"></p><button class="go" id="logB">Log in</button>
+<p class="mut" id="logN">The first login on a phone needs internet. After that it works offline.</p></form>
+<button id="inst" hidden>Install on this phone</button>
+</main>
+<main id="work" hidden>
+<div id="top"><div id="bar"><span id="stat" role="status"></span><button id="sync">Upload now</button><button id="lock">Log out</button></div>
+<p id="note" role="status" hidden></p></div>
+<style>
+form{display:grid;gap:18px;margin-top:16px}
+label,.lab{display:block;font-weight:600;margin-bottom:4px}
+form input:not([type=file]),form select,.pick,#q,#fq{width:100%;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);font-weight:400;font-size:17px}
+.pick{text-align:start;overflow-wrap:anywhere}
+[aria-invalid=true]{border-color:var(--red)!important}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.err{font-size:15px}.err:empty{display:none}
+#dup{background:var(--sun);color:#14130d;padding:10px 12px;border-radius:6px;margin-top:8px}
+#dup button{min-height:44px;margin-top:6px;border-color:#14130d}
+.pics{display:flex;flex-wrap:wrap;gap:10px}.pics:not(:empty){margin-bottom:10px}
+.pics div{width:96px}.pics img{width:96px;height:96px;object-fit:cover;border-radius:6px;display:block;background:var(--soft)}
+.pics button{width:100%;border:0;padding:0;color:var(--red);font-size:15px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .go{flex:1;min-height:54px;font-size:19px}
+</style>
+<section id="secNew">
+<h2 id="formT">New entry</h2>
+<form id="f" novalidate autocomplete="off">
+<div class="two">
+<div><label for="acc">Account ID <span class="red">*</span></label><input id="acc" inputmode="numeric" aria-describedby="accE"><p class="err" id="accE"></p></div>
+<div><label for="mob">Correct mobile number <span class="red">*</span></label><input id="mob" type="tel" inputmode="tel" aria-describedby="mobE"><p class="err" id="mobE"></p></div>
+</div>
+<div id="dup" hidden><span></span><br><button type="button" id="dupB">Open that record</button></div>
+<div class="two">
+<div><label for="subd">Subdivision</label><select id="subd"></select></div>
+<div><label for="subs">Substation</label><select id="subs"></select></div>
+</div>
+<div><span class="lab" id="feedL">Feeder</span><button type="button" class="pick" id="feed" aria-labelledby="feedL feed">Choose</button></div>
+<div class="two">
+<div><label for="ed">Name of editor</label><input id="ed"></div>
+<div><label for="rd">Meter reading and demand</label><input id="rd"></div>
+</div>
+<div><span class="lab">Meter photo</span><div class="pics" id="pics"></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+<button type="button" id="addP">Add photo</button> <span class="mut" id="picN">Up to 5</span><p class="err" id="picE" role="alert"></p></div>
+<p class="err" id="saveE" role="alert"></p>
+<div class="acts"><button class="go" id="save">Save entry</button><button type="button" id="clr">Clear</button></div>
+<p class="mut">Works without internet. Subdivision, substation, feeder and editor stay filled in for the next consumer.</p>
+</form></section>
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#q{margin:16px 0 8px}
+#list li{list-style:none;padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+#list b{font-size:21px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+#list .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+#list p{overflow-wrap:anywhere;font-size:16px}
+#list img{width:64px;height:64px;object-fit:cover;border-radius:4px;display:block}
+#list .pics,#list .acts{margin:6px 0 0}
+#empty{padding:36px 0}#more{width:100%;margin-top:14px}
+</style>
+<section id="secRec" data-off>
+<div class="bar"><h2>On this phone</h2></div>
+<label for="q" hidden>Search records</label>
+<input id="q" type="search" placeholder="Search account, mobile, feeder, editor" aria-label="Search records">
+<p class="mut" id="sum" role="status"></p><p class="mut">Uploaded entries stay here for 7 days. The Google Sheet keeps everything.</p><p class="err" id="recE" role="alert"></p>
+<ul id="list"></ul><p id="empty" class="mut">Loading records…</p>
+<button id="more" hidden>Show more</button>
+</section>
+</main>
+<style>
+dialog{width:min(560px,calc(100vw - 24px));height:min(640px,86vh);padding:16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column;gap:10px}dialog::backdrop{background:#000a}
+#opts{overflow-y:auto;flex:1}
+#opts button{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 4px;overflow-wrap:anywhere}
+#opts button[aria-current=true]{background:var(--sun);color:#14130d}
+#opts small{font-weight:400;font-size:14px;opacity:.8;display:block}
+</style>
+<dialog id="dlg" aria-labelledby="dlgT"><div class="bar"><h2 id="dlgT">Choose feeder</h2><button id="dlgX">Close</button></div>
+<input id="fq" type="search" placeholder="Type a name or code" aria-label="Search feeders"><div id="opts"></div></dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
